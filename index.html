@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DB Cleaner — Nettoyage de vitres</title>
+<meta name="description" content="DB Cleaner, nettoyage de vitres à Sallanches et dans le Pays du Mont-Blanc : particuliers, commerces, locations. Devis gratuit, passage ponctuel ou régulier sans engagement.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta property="og:title" content="DB Cleaner — Nettoyage de vitres">
+<meta property="og:description" content="Vitres, baies vitrées et vitrines à Sallanches et alentours. Devis gratuit.">
+<meta property="og:image" content="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : artisan local, net et direct, rassurant, sans jargon
+   IDEA   : une vitre voilée traversée par un seul passage de raclette (comme le logo)
+   PICTURE: grande vitre en SVG, bande nette en diagonale qui révèle un ciel lumineux
+   COLOUR+TYPE : bleu nuit #0D2040 dominant, blanc, bleu vif #1A9FD4 en accent ; Archivo
+   LAYOUT : bandeau, scène vitre, services, déroulé, zone, tarifs, FAQ, contact, pied de page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1628);--ink:light-dark(#0d2040,#e8f0f7);--soft:light-dark(#eef3f7,#11223d);--line:light-dark(#d9e3ec,#1e3456);--mut:light-dark(#4f6178,#9fb2c8);--acc:#1a9fd4;--navy:#0d2040}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.lead{font-size:clamp(17px,1.8vw,19px);color:var(--mut);max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);max-width:none}
+.top img{height:44px;width:auto;border-radius:8px;display:block}
+.top nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+.top nav a{text-decoration:none;color:var(--mut)}.top nav a:hover{color:var(--ink)}
+.top .btn{min-height:42px;padding:0 18px}
+@media(max-width:760px){.top nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a href="#accueil" aria-label="DB Cleaner, accueil"><img src="logo.jpg" alt="DB Cleaner, nettoyage de vitres" width="132" height="44"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#services">Services</a><a href="#deroule">Comment ça marche</a><a href="#zone">Zone</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="btn" href="#contact">Devis gratuit</a>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;letter-spacing:-.015em}
+.hero .lead{color:#b9cbe0;margin-top:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .ghost{background:transparent;border:1.5px solid #3c5a85;color:#fff}
+.hero ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;color:#cfe0f0;font-weight:500}
+.hero li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--acc);margin-right:9px;transform:rotate(45deg) translateY(-1px)}
+.scene{position:relative;aspect-ratio:5/4;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.streak{animation:wipe 1.6s cubic-bezier(.6,0,.2,1) .3s both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{order:-1;max-width:520px;margin:0 auto}}
+</style>
+<section class="band hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <h1>Des vitres nettes, sans y passer votre samedi.</h1>
+      <p class="lead">DB Cleaner nettoie les fenêtres, baies vitrées et vitrines des particuliers, commerces et locations de Sallanches et du Pays du Mont-Blanc. Intérieur, extérieur, en hauteur : on s'occupe de tout.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Demander un devis gratuit</a>
+        <a class="btn ghost" href="#tarifs">Voir les tarifs</a>
+      </div>
+      <ul><li>Devis gratuit</li><li>Passage régulier sans engagement</li><li>Paiement liquide, Wero ou virement</li></ul>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 500 400">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f2"/><stop offset="1" stop-color="#e9f7fd"/></linearGradient>
+          <linearGradient id="haze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d6e2"/><stop offset="1" stop-color="#e2e9f0"/></linearGradient>
+          <clipPath id="pane"><rect x="58" y="40" width="384" height="320" rx="6"/></clipPath>
+          <clipPath id="band"><polygon points="20,250 480,150 480,250 20,350"/></clipPath>
+          <pattern id="swirl" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="22" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.2"/><circle cx="0" cy="0" r="16" fill="none" stroke="#ffffff" stroke-opacity=".25"/></pattern>
+        </defs>
+        <rect x="40" y="22" width="420" height="356" rx="14" fill="#16305a"/>
+        <rect x="40" y="22" width="420" height="356" rx="14" fill="none" stroke="#2a4a7a" stroke-width="2"/>
+        <g clip-path="url(#pane)">
+          <rect x="58" y="40" width="384" height="320" fill="url(#haze)"/>
+          <rect x="58" y="40" width="384" height="320" fill="url(#swirl)"/>
+          <g class="streak"><g clip-path="url(#band)">
+            <rect x="58" y="40" width="384" height="320" fill="url(#sky)"/>
+            <circle cx="380" cy="190" r="34" fill="#fff6d6"/>
+            <path d="M58 330 C140 300 200 318 260 296 C320 274 380 290 442 270 L442 360 L58 360Z" fill="#9fd8ef"/>
+            <polygon points="90,320 420,248 420,256 90,328" fill="#ffffff" opacity=".7"/>
+          </g></g>
+          <line class="streak" x1="20" y1="250" x2="480" y2="150" stroke="#1a9fd4" stroke-width="5"/>
+          <path class="streak" d="M20 350 L480 250" stroke="#ffffff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="14 5 3 6"/>
+        </g>
+        <rect x="246" y="40" width="8" height="320" fill="#16305a"/>
+        <path d="M444 254 q6 10 0 16 q-6 -6 0 -16z" fill="#bfe8f8" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="40" y="370" width="420" height="14" rx="4" fill="#0a1a33"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{background:var(--soft);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card svg{width:52px;height:52px}
+.card h3{font-size:22px;font-weight:800}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--mut)}
+.card li{margin:3px 0}
+@media(max-width:860px){.svc .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <h2>Pour qui ?</h2>
+    <p class="lead" style="margin-top:12px">Une maison, une boutique ou un appartement à louer : chaque passage est adapté à vos vitres et à vos horaires.</p>
+    <div class="grid">
+      <article class="card">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="18" width="40" height="28" rx="3" fill="#0d2040"/><path d="M4 20 L26 5 L48 20" fill="none" stroke="#1a9fd4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="26" width="10" height="10" fill="#bfe8f8"/><rect x="29" y="26" width="10" height="20" fill="#bfe8f8"/></svg>
+        <h3>Particuliers</h3>
+        <p>Fenêtres, portes-fenêtres, baies vitrées, vérandas et vitres en hauteur, côté intérieur et extérieur.</p>
+        <ul><li>Un passage ponctuel ou régulier</li><li>Grattage des traces tenaces</li><li>Encadrements et rebords essuyés</li></ul>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="32" rx="3" fill="#0d2040"/><path d="M4 14 h44 l-4 -8 h-36z" fill="#1a9fd4"/><rect x="11" y="21" width="20" height="18" fill="#bfe8f8"/><rect x="34" y="21" width="7" height="25" fill="#bfe8f8"/></svg>
+        <h3>Commerces</h3>
+        <p>Une vitrine propre, c'est la première chose que voient vos clients. Passage avant l'ouverture possible.</p>
+        <ul><li>Vitrines et portes d'entrée</li><li>Toutes les 2 semaines ou chaque mois</li><li>Facture à chaque passage</li></ul>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="6" width="32" height="40" rx="3" fill="#0d2040"/><rect x="16" y="12" width="8" height="8" fill="#bfe8f8"/><rect x="28" y="12" width="8" height="8" fill="#bfe8f8"/><rect x="16" y="24" width="8" height="8" fill="#bfe8f8"/><rect x="28" y="24" width="8" height="8" fill="#bfe8f8"/><rect x="22" y="36" width="8" height="10" fill="#1a9fd4"/></svg>
+        <h3>Locations et agences</h3>
+        <p>Entre deux locataires, avant une visite ou des photos : des vitres impeccables pour mettre le bien en valeur.</p>
+        <ul><li>Appartements et chalets en location</li><li>Agences immobilières, conciergeries, syndics</li><li>Interventions groupées sur plusieurs biens</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{background:var(--soft)}
+.steps ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{position:relative;background:var(--bg);border-radius:18px;padding:24px 22px 22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;margin-bottom:14px}
+.steps h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.steps p{color:var(--mut)}
+@media(max-width:900px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steps" id="deroule">
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li><h3>Vous décrivez vos vitres</h3><p>Avec le formulaire ou par mail : nombre de fenêtres, baies, vitrines. Une photo par mail aide aussi.</p></li>
+      <li><h3>Devis gratuit</h3><p>Vous recevez un prix clair, déplacement compris. Sans engagement.</p></li>
+      <li><h3>Passage</h3><p>On fixe un créneau ensemble. Intérieur, extérieur ou les deux, selon votre demande.</p></li>
+      <li><h3>Paiement simple</h3><p>Liquide, Wero ou virement, avec une facture pour chaque passage.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.zone .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.towns li{padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);font-weight:500}
+.towns li.main{background:var(--navy);border-color:var(--navy);color:#fff}
+.map{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;margin:0 auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.zone .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band zone" id="zone">
+  <div class="wrap">
+    <div>
+      <h2>Basé à Sallanches, on vient chez vous</h2>
+      <p class="lead" style="margin-top:12px">Interventions dans toute la vallée. Le déplacement est inclus dans le devis, calculé selon la distance.</p>
+      <ul class="towns">
+        <li class="main">Sallanches</li><li>Passy</li><li>Domancy</li><li>Cordon</li><li>Combloux</li><li>Megève</li><li>Saint-Gervais</li><li>Le Fayet</li><li>Magland</li><li>Cluses</li><li>Les Houches</li><li>Chamonix</li>
+      </ul>
+      <p style="margin-top:16px;color:var(--mut)">Votre commune n'est pas dans la liste ? Demandez quand même.</p>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="190" fill="var(--soft)"/>
+        <circle cx="200" cy="200" r="130" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/>
+        <circle cx="200" cy="200" r="70" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/>
+        <path d="M70 300 C120 250 160 230 200 200 C240 170 280 160 330 110" fill="none" stroke="#1a9fd4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        <circle cx="200" cy="200" r="14" fill="#0d2040"/><circle cx="200" cy="200" r="5" fill="#fff"/>
+        <g fill="#0d2040"><circle cx="232" cy="176" r="6"/><circle cx="168" cy="178" r="6"/><circle cx="170" cy="248" r="6"/><circle cx="215" cy="262" r="6"/><circle cx="262" cy="232" r="6"/><circle cx="118" cy="142" r="6"/><circle cx="318" cy="120" r="6"/><circle cx="96" cy="282" r="6"/></g>
+        <text x="200" y="232" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="var(--ink)">Sallanches</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.price{background:var(--navy);color:#fff}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.price .lead{color:#b9cbe0;margin-top:12px}
+.big{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.big small{font-size:.3em;font-weight:500;color:#b9cbe0;letter-spacing:0;display:block;margin-bottom:8px}
+.price ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.price li{display:flex;gap:12px;align-items:flex-start;color:#dce8f4}
+.price li::before{content:"";flex:none;width:18px;height:3px;background:var(--acc);margin-top:12px}
+@media(max-width:860px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band price" id="tarifs">
+  <div class="wrap">
+    <div>
+      <h2>Un prix juste, connu d'avance</h2>
+      <p class="lead">Le prix dépend du nombre et de la taille des vitres, de leur accès et de la distance. Vous le connaissez avant le passage, sans surprise.</p>
+      <ul>
+        <li>Devis gratuit et sans engagement</li>
+        <li>Intérieur et extérieur, ou extérieur seul</li>
+        <li>Prix réduit pour les passages réguliers, arrêt quand vous voulez</li>
+        <li>TVA non applicable, art. 293 B du CGI</li>
+      </ul>
+    </div>
+    <div>
+      <p class="big"><small>Passage à partir de</small>25&nbsp;€</p>
+      <a class="btn" href="#contact" style="margin-top:28px">Obtenir mon prix</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:18px;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;font-weight:500;color:var(--acc)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 20px;color:var(--mut);max-width:70ch}
+.faq .list{margin-top:24px;max-width:860px}
+</style>
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>Vos questions</h2>
+    <div class="list">
+      <details><summary>Faut-il être présent pendant le passage ?</summary><p>Pour l'intérieur, oui, ou quelqu'un qui peut ouvrir. Pour l'extérieur seul, ce n'est pas obligatoire si l'accès est libre.</p></details>
+      <details><summary>Vous nettoyez les vitres en hauteur ?</summary><p>Oui, les vitres accessibles à l'escabeau ou à l'échelle. Le temps supplémentaire est compté dans le devis.</p></details>
+      <details><summary>Comment se passe un passage régulier ?</summary><p>On convient d'un rythme, toutes les 2 semaines ou chaque mois, avec un prix par passage réduit. Sans engagement : vous arrêtez quand vous voulez.</p></details>
+      <details><summary>Comment je paie ?</summary><p>En liquide, par Wero ou par virement. Une facture est remise pour chaque passage.</p></details>
+      <details><summary>Mes vitres sont très sales (travaux, longtemps sans nettoyage)…</summary><p>Pas de souci. Un premier passage renforcé avec grattage est prévu au devis, puis les passages suivants reviennent au prix normal.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.mail{display:inline-block;margin-top:20px;font-size:clamp(18px,2.2vw,22px);font-weight:700;color:var(--acc);overflow-wrap:anywhere}
+form{background:var(--bg);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.note{font-size:14px;color:var(--mut)}
+.ok{display:none;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:500}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Demandez votre devis gratuit</h2>
+      <p class="lead" style="margin-top:12px">Décrivez vos vitres en quelques mots, vous recevez une réponse avec un prix clair.</p>
+      <a class="mail" href="mailto:dbartisandigital@gmail.com">dbartisandigital@gmail.com</a>
+      <p class="note" style="margin-top:10px">Une photo de vos fenêtres ou de votre vitrine aide à faire un prix juste : ajoutez-la à votre mail.</p>
+    </div>
+    <form id="f" name="devis" method="POST" data-netlify="true" netlify-honeypot="site-web" novalidate>
+      <input type="hidden" name="form-name" value="devis">
+      <p hidden><label>Ne pas remplir<input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row2">
+        <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="Facultatif"></label>
+      </div>
+      <div class="row2">
+        <label>Commune<input id="f-ville" name="ville" autocomplete="address-level2" placeholder="Sallanches"></label>
+        <label>Vous êtes<select id="f-type" name="type"><option>Particulier</option><option>Commerce</option><option>Location / agence</option></select></label>
+      </div>
+      <label>Vos vitres<textarea id="f-msg" name="msg" required placeholder="Ex. : 6 fenêtres, 1 baie vitrée, intérieur et extérieur, une fois par mois"></textarea></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" placeholder="Pour recevoir votre devis"></label>
+      <button class="btn" type="submit" id="f-btn">Envoyer ma demande</button>
+      <p class="ok" id="f-ok" role="status"></p>
+      <p class="note">Indiquez au moins un téléphone ou un email pour qu'on puisse vous répondre.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--navy);color:#b9cbe0;padding:40px max(5vw,18px);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot img{height:48px;width:auto;border-radius:8px;display:block}
+.foot a{color:#fff}
+.legal{margin-top:24px;max-width:1180px;margin-inline:auto}
+.legal summary{cursor:pointer;color:#fff;font-weight:600;min-height:44px;display:flex;align-items:center}
+.legal dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:10px 0 0}
+.legal dt{color:#fff}.legal dd{margin:0}
+@media(max-width:520px){.legal dl{grid-template-columns:minmax(0,1fr)}.legal dd{margin-bottom:8px}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="logo.jpg" alt="DB Cleaner" width="144" height="48">
+    <p>Nettoyage de vitres · Sallanches et Pays du Mont-Blanc · <a href="mailto:dbartisandigital@gmail.com">dbartisandigital@gmail.com</a></p>
+    <p>© <span id="y">2026</span> DB Cleaner</p>
+  </div>
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <dl>
+      <dt>Éditeur</dt><dd>DB Cleaner, nom commercial de l'entreprise individuelle de Dylan Braz (EI)</dd>
+      <dt>Siret</dt><dd>102 527 264 00018</dd>
+      <dt>Adresse</dt><dd>74700 Sallanches (adresse complète communiquée sur demande)</dd>
+      <dt>Contact</dt><dd>dbartisandigital@gmail.com</dd>
+      <dt>TVA</dt><dd>TVA non applicable, art. 293 B du CGI</dd>
+      <dt>Hébergeur</dt><dd>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis</dd>
+      <dt>Données</dt><dd>Ce site ne dépose pas de cookies. Les informations du formulaire de devis (nom, coordonnées, description) sont transmises via Netlify et servent uniquement à répondre à votre demande. Pour les faire supprimer : dbartisandigital@gmail.com.</dd>
+    </dl>
+  </details>
+</footer>
+
+<script>
+{
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const f = document.getElementById('f');
+  const ok = document.getElementById('f-ok'), btn = document.getElementById('f-btn');
+  const say = (txt, bad) => { ok.textContent = txt; ok.style.display = 'block'; ok.style.background = bad ? 'color-mix(in srgb,#e8251a 14%,transparent)' : ''; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    if (!v('f-nom')) { document.getElementById('f-nom').focus(); return say('Indiquez votre nom.', true); }
+    if (!v('f-msg')) { document.getElementById('f-msg').focus(); return say('Décrivez vos vitres en quelques mots.', true); }
+    if (!v('f-tel') && !v('f-email')) { document.getElementById('f-tel').focus(); return say('Indiquez un téléphone ou un email pour la réponse.', true); }
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      f.reset();
+      say('Merci ! Votre demande est bien envoyée. Vous recevez une réponse avec votre devis rapidement.');
+    } catch (err) {
+      say("L'envoi n'a pas fonctionné. Écrivez-nous directement à dbartisandigital@gmail.com.", true);
+    }
+    btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+  });
+}
+</script>
+</body>
+</html>

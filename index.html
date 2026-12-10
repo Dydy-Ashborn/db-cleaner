@@ -326,7 +326,7 @@ legend{font-weight:800;font-size:18px;padding:0;margin-bottom:4px}
         <legend>Vos coordonnées</legend>
         <div class="row2">
           <label>Nom et prénom<input id="f-nom" autocomplete="name" required></label>
-          <label>Vous êtes<select id="f-type"><option>Particulier</option><option>Commerce</option><option>Location / agence</option></select></label>
+          <label>Vous êtes<select id="f-type"><option>Particulier</option><option>Professionnel</option></select></label>
         </div>
         <div class="row2">
           <label>Email<input id="f-email" type="email" autocomplete="email" required placeholder="Pour recevoir le devis"></label>
@@ -455,7 +455,7 @@ legend{font-weight:800;font-size:18px;padding:0;margin-bottom:4px}
       f.reset(); lignes = [{ type: 'fenetre', qty: 1, deuxFaces: true, haut: false }]; photos = []; render(); renderThumbs(); $('f-autre-wrap').hidden = true;
       say(j.mailOk === false
         ? 'Merci ! Votre demande est bien reçue. Votre devis vous sera envoyé par mail très vite.'
-        : `<strong>C'est envoyé !</strong> Votre devis de <strong>${j.total.toLocaleString('fr-FR')} €</strong> vient de partir par mail. Vous ne le voyez pas ? Regardez dans les spams.`);
+        : "<strong>C'est envoyé !</strong> Votre devis vient de partir par mail. Vous ne le voyez pas d'ici quelques minutes ? Regardez dans les spams.");
     } catch (err) {
       say(err.message && !/^Erreur|fetch/i.test(err.message) ? err.message : "L'envoi n'a pas fonctionné. Écrivez-nous à dbartisandigital@gmail.com.", true);
     }

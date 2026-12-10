@@ -39,7 +39,7 @@ export default async (req, context) => {
     }),
     envoyer({
       to: d.email, replyTo: d.ent.email, subject: `Devis ${d.num} accepté, merci !`,
-      html: mailSimple(`Merci ${esc(d.nom.split(' ')[0])}, c'est noté !`,
+      html: mailSimple(`Merci, c'est noté !`,
         `<p style="margin:0 0 12px">Votre devis <strong>${esc(d.num)}</strong> (${eur(d.calc.ttc)} par passage) est bien accepté.</p>
          <p style="margin:0">Je vous contacte très vite pour convenir d'une date d'intervention.${d.ent.tel ? ' Vous pouvez aussi m\'appeler au ' + esc(d.ent.tel) + '.' : ''}</p>`, d.ent),
       text: `Votre devis ${d.num} est accepté. Je vous contacte vite pour fixer une date.`

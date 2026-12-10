@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Votre devis — DB Cleaner</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1628);--ink:light-dark(#0d2040,#e8f0f7);--soft:light-dark(#eef3f7,#11223d);--line:light-dark(#d9e3ec,#1e3456);--mut:light-dark(#4f6178,#9fb2c8);--acc:#1a9fd4;--navy:#0d2040;--ok:#1f9d6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif}
+.top{background:var(--navy);padding:14px max(5vw,18px)}
+.top a{display:inline-block}.top img{height:44px;border-radius:8px;display:block}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:16px}
+.card{background:var(--bg);border-radius:20px;padding:clamp(20px,4vw,32px)}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0 0 8px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px;font-size:15px}
+.meta div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.meta strong{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:right;padding:0 6px 8px;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}
+td:first-child{white-space:normal}
+td small{display:block;color:var(--mut);font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin-top:16px}
+.total span{color:#b9cbe0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.total b{font-size:30px;font-weight:800}
+.sub{display:flex;justify-content:space-between;color:var(--mut);padding:4px 0;font-size:15px}
+.info{font-size:14px;color:var(--mut);line-height:1.6}
+.info strong{color:var(--ink)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text]{font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.chk input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc);flex-shrink:0}
+.btn{min-height:58px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.6}
+.err{display:none;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#e8251a 14%,transparent)}
+.done{text-align:center}
+.done .ico{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.state{text-align:center;color:var(--mut);padding:48px 0}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media print{.top,#sign{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/" aria-label="DB Cleaner, accueil"><img src="/logo.jpg" alt="DB Cleaner, nettoyage de vitres" width="132" height="44"></a></header>
+<main id="app"><p class="state">Chargement de votre devis…</p></main>
+<script>
+{
+  const app = document.getElementById('app');
+  const t = new URLSearchParams(location.search).get('t') || '';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const eur = n => (Math.round(n * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const fr = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const erreur = msg => { app.innerHTML = `<div class="card state"><h1>Oups</h1><p>${esc(msg)}</p><p style="margin-top:16px"><a href="/#contact">Faire une nouvelle demande</a> · <a href="mailto:dbartisandigital@gmail.com">nous écrire</a></p></div>`; };
+
+  const accepte = d => `<div class="card done"><div class="ico">✓</div><h1>Devis accepté</h1>
+    <p class="info">Signé par <strong>${esc(d.acceptNom)}</strong> le ${fr(d.acceptedAt)}.<br>Un mail de confirmation vous a été envoyé. On vous contacte très vite pour fixer la date d'intervention.</p></div>`;
+
+  function afficher(d) {
+    const c = d.calc, cl = d.client, ent = d.ent;
+    const expire = new Date(d.validite) < new Date();
+    const fini = d.status === 'accepte' || d.status === 'planifie';
+    const lignes = c.lignes.map(l => `<tr><td>${esc(l.label)}<small>${esc(l.opts)}</small></td><td>${l.qty}</td><td>${eur(l.pu)}</td><td>${eur(l.sub)}</td></tr>`).join('')
+      + c.extra.map(x => `<tr><td>${esc(x.label)}</td><td></td><td></td><td>${eur(x.sub)}</td></tr>`).join('');
+    app.innerHTML = `${fini ? accepte(d) : ''}
+    <article class="card">
+      <p class="kicker">Devis ${esc(d.num)} · ${fr(d.createdAt)}</p>
+      <h1>Nettoyage de vos vitres</h1>
+      <p class="info">${esc(cl.nom)}${cl.commune ? ' · ' + esc(cl.commune) : ''}${d.freqLabel && d.frequence !== 'ponctuel' ? ' · ' + esc(d.freqLabel) : ''}</p>
+      <table><thead><tr><th>Prestation</th><th>Qté</th><th>P.U.</th><th>Total</th></tr></thead><tbody>${lignes}</tbody></table>
+      ${c.tva ? `<div class="sub" style="margin-top:10px"><span>Total HT</span><span>${eur(c.ht)}</span></div><div class="sub"><span>TVA ${c.tva} %</span><span>${eur(c.montantTVA)}</span></div>` : ''}
+      <div class="total"><span>${c.tva ? 'Total TTC' : 'Total'} par passage</span><b>${eur(c.ttc)}</b></div>
+      <div class="meta">
+        <div><strong>Prestataire</strong>${esc(ent.nomCommercial)}<br>${esc(ent.nomEI)} (EI) · Siret ${esc(ent.siret)}<br>${esc(ent.adresse)}</div>
+        <div><strong>Client</strong>${esc(cl.nom)}<br>${esc([cl.adresse, cl.commune].filter(Boolean).join(', '))}<br>${esc(cl.email)}</div>
+      </div>
+      <p class="info" style="margin-top:16px">Prix établi d'après votre description : si le nombre ou l'état des vitres diffère sur place, le prix est ajusté avec votre accord avant de commencer. Paiement après l'intervention : ${esc(ent.paiements.replace(/ · /g, ', ').toLowerCase())}. ${c.tva ? '' : esc(ent.mentionTVA) + '. '}Valable jusqu'au ${fr(d.validite)}.</p>
+    </article>
+    ${fini ? '' : expire ? `<div class="card state"><p>Ce devis a expiré le ${fr(d.validite)}. <a href="mailto:${esc(ent.email)}">Écrivez-nous</a>, on vous en renvoie un à jour.</p></div>` : `
+    <section class="card" id="sign">
+      <h2 style="margin:0 0 12px;font-size:22px">Accepter ce devis</h2>
+      <form id="acc" novalidate>
+        <label>Votre nom et prénom<input type="text" id="nom" autocomplete="name" value="${esc(cl.nom)}"></label>
+        <label class="chk"><input type="checkbox" id="accord"> <span>Bon pour accord : j'accepte ce devis de <strong>${eur(c.ttc)}</strong> par passage et ses conditions.</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit" id="go">J'accepte le devis</button>
+        <p class="info" style="text-align:center;margin:0">Une question avant ? <a href="mailto:${esc(ent.email)}">Écrivez-nous</a>${ent.tel ? ` ou appelez le <a href="tel:${esc(ent.tel.replace(/\s/g, ''))}">${esc(ent.tel)}</a>` : ''}.</p>
+      </form>
+    </section>`}`;
+    const f = document.getElementById('acc');
+    if (!f) return;
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = document.getElementById('err'), go = document.getElementById('go');
+      const show = m => { err.textContent = m; err.style.display = 'block'; };
+      const nom = document.getElementById('nom').value.trim();
+      if (nom.length < 2) return show('Écrivez votre nom et prénom pour signer.');
+      if (!document.getElementById('accord').checked) return show('Cochez la case « Bon pour accord ».');
+      go.disabled = true; go.textContent = 'Envoi…';
+      try {
+        const r = await fetch('/api/devis-accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t, nom, accord: true }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Erreur');
+        afficher(j.devis); window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (x) { show(x.message && x.message !== 'Erreur' ? x.message : "L'envoi n'a pas fonctionné, réessayez."); go.disabled = false; go.textContent = "J'accepte le devis"; }
+    });
+  }
+
+  if (!t) erreur('Lien de devis incomplet.');
+  else fetch('/api/devis-get?t=' + encodeURIComponent(t)).then(r => r.json().then(j => ({ r, j }))).then(({ r, j }) => r.ok ? afficher(j) : erreur(j.error || 'Devis introuvable.')).catch(() => erreur('Connexion impossible, réessayez dans un instant.'));
+}
+</script>
+</body>
+</html>

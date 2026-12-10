@@ -14,7 +14,7 @@ export default async (req, context) => {
   if (nom.length < 2) return json({ error: 'Écrivez votre nom et prénom pour signer.' }, 400);
 
   let d;
-  try { d = await fsGet('demandes/' + t); } catch (e) { console.error(e); return json({ error: 'Service indisponible, réessayez dans un instant.' }, 502); }
+  try { d = await fsGet('dbc_demandes/' + t); } catch (e) { console.error(e); return json({ error: 'Service indisponible, réessayez dans un instant.' }, 502); }
   if (!d || d.status === 'archive') return json({ error: "Ce devis n'existe pas ou n'est plus disponible." }, 404);
   if (d.status === 'accepte' || d.status === 'planifie') return json({ ok: true, deja: true, devis: publique(d) });
   if (new Date(d.validite) < new Date()) return json({ error: "Ce devis a expiré. Demandez-en un nouveau ou écrivez-nous, on vous le renvoie." }, 410);
@@ -23,7 +23,7 @@ export default async (req, context) => {
     status: 'accepte', acceptedAt: new Date().toISOString(), acceptNom: nom,
     acceptIp: context.ip || req.headers.get('x-nf-client-connection-ip') || '', acceptUA: (req.headers.get('user-agent') || '').slice(0, 200)
   };
-  try { await fsSet('demandes/' + t, acc); } catch (e) { console.error(e); return json({ error: "L'enregistrement a échoué, réessayez." }, 500); }
+  try { await fsSet('dbc_demandes/' + t, acc); } catch (e) { console.error(e); return json({ error: "L'enregistrement a échoué, réessayez." }, 500); }
   Object.assign(d, acc);
 
   const owner = process.env.OWNER_EMAIL || process.env.GMAIL_USER;

@@ -1,11 +1,11 @@
 // Outils partagés par les fonctions de devis : tarifs, calcul, Firestore, mails.
-// Les tarifs viennent de l'appli DB Cleaner (Firestore settings/config), pour
+// Les tarifs viennent de l'appli DB Cleaner (Firestore dbc_settings/config), pour
 // que le devis automatique donne le même prix que le calculateur.
 import crypto from 'node:crypto';
 import nodemailer from 'nodemailer';
 
-export const PROJECT = process.env.FIREBASE_PROJECT || 'vitro-21ec6';
-export const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyBcwkhPgpjjhD2tqjimE5NQb2Txt8ksvJY';
+export const PROJECT = process.env.FIREBASE_PROJECT || 'nettio-d70db';
+export const API_KEY = process.env.FIREBASE_API_KEY || 'AIzaSyDeudIcTvD-Tp-YJbi2EBn8vFihv38Ar6E';
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 
 // Mêmes types et temps (minutes par face) que l'appli
@@ -74,7 +74,7 @@ export async function fsSet(path, data) {
 
 export async function getReglages() {
   let s = null;
-  try { s = await fsGet('settings/config'); } catch (e) { console.error('Réglages', e.message); }
+  try { s = await fsGet('dbc_settings/config'); } catch (e) { console.error('Réglages', e.message); }
   const t = (s && s.tarif) || {};
   const tarif = { ...TARIF_DEFAUT, ...t, temps: { ...TEMPS_DEFAUT, ...(t.temps || {}) } };
   const ent = { ...ENT_DEFAUT, ...((s && s.entreprise) || {}) };

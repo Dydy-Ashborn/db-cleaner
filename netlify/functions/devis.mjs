@@ -67,7 +67,7 @@ export default async (req, context) => {
     }
   }
 
-  try { await fsSet('demandes/' + id, d); }
+  try { await fsSet('dbc_demandes/' + id, d); }
   catch (e) { console.error(e); return json({ error: "L'enregistrement a échoué. Écrivez-nous à " + ent.email + '.' }, 500); }
 
   let mailOk = true;
@@ -76,7 +76,7 @@ export default async (req, context) => {
     await envoyer({ to: email, bcc: process.env.OWNER_EMAIL || process.env.GMAIL_USER, replyTo: ent.email, subject: `Votre devis DB Cleaner : ${calc.ttc.toLocaleString('fr-FR')} € par passage`, html: m.html, text: m.text });
   } catch (e) {
     mailOk = false; console.error('Mail', e.message);
-    await fsSet('demandes/' + id, { status: 'erreur_mail', erreur: String(e.message).slice(0, 300) }).catch(() => {});
+    await fsSet('dbc_demandes/' + id, { status: 'erreur_mail', erreur: String(e.message).slice(0, 300) }).catch(() => {});
   }
   return json({ ok: true, mailOk, total: calc.ttc, num: d.num });
 };

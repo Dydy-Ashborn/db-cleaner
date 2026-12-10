@@ -68,16 +68,16 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
     const c = d.calc, cl = d.client, ent = d.ent;
     const expire = new Date(d.validite) < new Date();
     const fini = d.status === 'accepte' || d.status === 'planifie';
-    const lignes = c.lignes.map(l => `<tr><td>${esc(l.label)}<small>${esc(l.opts)}</small></td><td>${l.qty}</td><td>${eur(l.pu)}</td><td>${eur(l.sub)}</td></tr>`).join('')
-      + c.extra.map(x => `<tr><td>${esc(x.label)}</td><td></td><td></td><td>${eur(x.sub)}</td></tr>`).join('');
+    const lignes = c.lignes.map(l => `<tr><td>${esc(l.label)}<small>${esc(l.opts)}</small></td><td>${l.qty}</td></tr>`).join('')
+      + (c.route ? '<tr><td>Déplacement inclus</td><td></td></tr>' : '');
     app.innerHTML = `${fini ? accepte(d) : ''}
     <article class="card">
       <p class="kicker">Devis ${esc(d.num)} · ${fr(d.createdAt)}</p>
       <h1>Nettoyage de vos vitres</h1>
       <p class="info">${esc(cl.nom)}${cl.commune ? ' · ' + esc(cl.commune) : ''}${d.freqLabel && d.frequence !== 'ponctuel' ? ' · ' + esc(d.freqLabel) : ''}</p>
-      <table><thead><tr><th>Prestation</th><th>Qté</th><th>P.U.</th><th>Total</th></tr></thead><tbody>${lignes}</tbody></table>
+      <table><thead><tr><th>Désignation</th><th>Qté</th></tr></thead><tbody>${lignes}</tbody></table>
       ${c.tva ? `<div class="sub" style="margin-top:10px"><span>Total HT</span><span>${eur(c.ht)}</span></div><div class="sub"><span>TVA ${c.tva} %</span><span>${eur(c.montantTVA)}</span></div>` : ''}
-      <div class="total"><span>${c.tva ? 'Total TTC' : 'Total'} par passage</span><b>${eur(c.ttc)}</b></div>
+      <div class="total"><span>${c.tva ? 'Total TTC' : 'Total'}${d.frequence && d.frequence !== 'ponctuel' ? ' par passage' : ''}</span><b>${eur(c.ttc)}</b></div>
       <div class="meta">
         <div><strong>Prestataire</strong>${esc(ent.nomCommercial)}<br>${esc(ent.nomEI)} (EI) · Siret ${esc(ent.siret)}<br>${esc(ent.adresse)}</div>
         <div><strong>Client</strong>${esc(cl.nom)}<br>${esc([cl.adresse, cl.commune].filter(Boolean).join(', '))}<br>${esc(cl.email)}</div>

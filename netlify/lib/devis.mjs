@@ -176,27 +176,24 @@ ${esc(ent.nomCommercial)} · ${esc(ent.nomEI)} (EI) · Siret ${esc(ent.siret)}<b
 </table></td></tr></table></body></html>`;
 }
 
+// Comme les devis de l'appli : désignation et quantité, sans prix détaillés, puis le total
 export function tableauDevis(d) {
   const c = d.calc;
-  const ligne = (label, sous, qte, pu, tot, gras) => `<tr>
-<td style="padding:10px 0;border-bottom:1px solid ${LINE};font-size:14px;line-height:1.4">${gras ? '<strong>' : ''}${label}${gras ? '</strong>' : ''}${sous ? `<br><span style="color:${MUT};font-size:12px">${sous}</span>` : ''}</td>
-<td align="center" style="padding:10px 6px;border-bottom:1px solid ${LINE};font-size:14px;color:${MUT}">${qte ?? ''}</td>
-<td align="right" style="padding:10px 6px;border-bottom:1px solid ${LINE};font-size:14px;color:${MUT};white-space:nowrap">${pu ?? ''}</td>
-<td align="right" style="padding:10px 0;border-bottom:1px solid ${LINE};font-size:14px;white-space:nowrap">${tot}</td></tr>`;
-  let rows = c.lignes.map(l => ligne(esc(l.label), esc(l.opts), l.qty, eur(l.pu), eur(l.sub))).join('');
-  rows += c.extra.map(x => ligne(esc(x.label), '', '', '', eur(x.sub))).join('');
+  const th = `font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${MUT};padding-bottom:6px;border-bottom:2px solid ${NAVY}`;
+  const ligne = (label, sous, qte) => `<tr>
+<td style="padding:11px 0;border-bottom:1px solid ${LINE};font-size:15px;line-height:1.4">${label}${sous ? `<br><span style="color:${MUT};font-size:13px">${sous}</span>` : ''}</td>
+<td align="right" style="padding:11px 0;border-bottom:1px solid ${LINE};font-size:15px;color:${MUT};white-space:nowrap">${qte ?? ''}</td></tr>`;
+  let rows = c.lignes.map(l => ligne(esc(l.label), esc(l.opts), l.qty)).join('');
+  if (c.route) rows += ligne('Déplacement inclus', '', '');
   const tot = c.tva
-    ? `<tr><td colspan="3" align="right" style="padding:10px 6px 2px;font-size:14px;color:${MUT}">Total HT</td><td align="right" style="padding:10px 0 2px;font-size:14px">${eur(c.ht)}</td></tr>
-       <tr><td colspan="3" align="right" style="padding:2px 6px;font-size:14px;color:${MUT}">TVA ${c.tva} %</td><td align="right" style="padding:2px 0;font-size:14px">${eur(c.montantTVA)}</td></tr>`
+    ? `<tr><td align="right" style="padding:12px 0 2px;font-size:14px;color:${MUT}">Total HT</td><td align="right" style="padding:12px 0 2px;font-size:14px;white-space:nowrap">${eur(c.ht)}</td></tr>
+       <tr><td align="right" style="padding:2px 0;font-size:14px;color:${MUT}">TVA ${c.tva} %</td><td align="right" style="padding:2px 0;font-size:14px;white-space:nowrap">${eur(c.montantTVA)}</td></tr>`
     : '';
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-<tr><th align="left" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${MUT};padding-bottom:6px;border-bottom:2px solid ${NAVY}">Prestation</th>
-<th style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${MUT};padding-bottom:6px;border-bottom:2px solid ${NAVY}">Qté</th>
-<th align="right" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${MUT};padding-bottom:6px;border-bottom:2px solid ${NAVY}">P.U.</th>
-<th align="right" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:${MUT};padding-bottom:6px;border-bottom:2px solid ${NAVY}">Total</th></tr>
+<tr><th align="left" style="${th}">Désignation</th><th align="right" style="${th}">Qté</th></tr>
 ${rows}${tot}
-<tr><td colspan="4" style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:14px"><tr>
-<td style="padding:16px 18px;color:#b9cbe0;font-size:13px;letter-spacing:.06em;text-transform:uppercase">${c.tva ? 'Total TTC' : 'Total'} par passage</td>
+<tr><td colspan="2" style="padding-top:14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:14px"><tr>
+<td style="padding:16px 18px;color:#b9cbe0;font-size:13px;letter-spacing:.06em;text-transform:uppercase">${c.tva ? 'Total TTC' : 'Total'}${d.frequence && d.frequence !== 'ponctuel' ? ' par passage' : ''}</td>
 <td align="right" style="padding:16px 18px;color:#ffffff;font-size:26px;font-weight:800;white-space:nowrap">${eur(c.ttc)}</td></tr></table></td></tr>
 </table>`;
 }

@@ -266,33 +266,82 @@ textarea{min-height:120px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .note{font-size:14px;color:var(--mut)}
 .ok{display:none;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:500}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font-weight:800;font-size:18px;padding:0;margin-bottom:4px}
+.opt{font-weight:500;font-size:13px;color:var(--mut)}
+.vrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:14px}
+.vrow select{grid-column:1/-1}
+[hidden]{display:none!important}
+.vrow .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.vrow .chips label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
+.vrow input[type=checkbox],.chk input{width:20px;height:20px;min-height:0;accent-color:var(--acc);margin:0}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{width:40px;height:46px;border:0;background:var(--soft);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.step input{width:46px;min-height:46px;border:0;border-radius:0;text-align:center;padding:0;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.del{justify-self:end;grid-column:3;width:40px;height:46px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;border-radius:10px}
+.add{min-height:46px;border:1.5px dashed var(--acc);border-radius:12px;background:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:500!important}
+.drop{position:relative;display:flex!important;align-items:center;justify-content:center;min-height:64px;border:1.5px dashed var(--line);border-radius:14px;cursor:pointer;font-weight:600!important;color:var(--mut)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs div{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(13,32,64,.8);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.mini-steps{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;font-size:16px}
+.mini-steps li{padding:12px 16px;border-radius:12px;background:var(--bg)}
+.mini-steps strong{color:var(--acc);margin-right:6px}
+@media(min-width:861px){.contact-side{position:sticky;top:96px}}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band contact" id="contact">
   <div class="wrap">
-    <div>
-      <h2>Demandez votre devis gratuit</h2>
-      <p class="lead" style="margin-top:12px">Décrivez vos vitres en quelques mots, vous recevez une réponse avec un prix clair.</p>
+    <div class="contact-side">
+      <h2>Votre devis gratuit, tout de suite</h2>
+      <p class="lead" style="margin-top:12px">Indiquez vos vitres et leur nombre : vous recevez votre devis par mail dans la minute. Vous l'acceptez en un clic, puis on fixe une date ensemble.</p>
+      <ol class="mini-steps">
+        <li><strong>1.</strong> Vous décrivez vos vitres</li>
+        <li><strong>2.</strong> Le devis arrive par mail</li>
+        <li><strong>3.</strong> Vous l'acceptez en un clic</li>
+      </ol>
       <a class="mail" href="mailto:dbartisandigital@gmail.com">dbartisandigital@gmail.com</a>
-      <p class="note" style="margin-top:10px">Une photo de vos fenêtres ou de votre vitrine aide à faire un prix juste : ajoutez-la à votre mail.</p>
     </div>
-    <form id="f" name="devis" method="POST" data-netlify="true" netlify-honeypot="site-web" novalidate>
-      <input type="hidden" name="form-name" value="devis">
-      <p hidden><label>Ne pas remplir<input name="site-web" tabindex="-1" autocomplete="off"></label></p>
-      <div class="row2">
-        <label>Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
-        <label>Téléphone<input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="Facultatif"></label>
-      </div>
-      <div class="row2">
-        <label>Commune<input id="f-ville" name="ville" autocomplete="address-level2" placeholder="Sallanches"></label>
-        <label>Vous êtes<select id="f-type" name="type"><option>Particulier</option><option>Commerce</option><option>Location / agence</option></select></label>
-      </div>
-      <label>Vos vitres<textarea id="f-msg" name="msg" required placeholder="Ex. : 6 fenêtres, 1 baie vitrée, intérieur et extérieur, une fois par mois"></textarea></label>
-      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" placeholder="Pour recevoir votre devis"></label>
-      <button class="btn" type="submit" id="f-btn">Envoyer ma demande</button>
+    <form id="f" novalidate>
+      <p hidden><label>Ne pas remplir<input id="f-site" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset>
+        <legend>Vos vitres</legend>
+        <div id="vl"></div>
+        <button type="button" class="add" id="vl-add">+ Ajouter un autre type de vitre</button>
+        <label class="chk"><input type="checkbox" id="f-cadre"> Nettoyer aussi les encadrements</label>
+        <label class="chk"><input type="checkbox" id="f-encombre"> Des meubles sont devant les vitres (tables, chaises…)</label>
+        <label>Fréquence<select id="f-freq"><option value="ponctuel">Une fois</option><option value="mensuel">Tous les mois</option><option value="trimestriel">Tous les 3 mois</option><option value="2sem">Toutes les 2 semaines</option><option value="hebdo">Toutes les semaines</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Photos <span class="opt">facultatif</span></legend>
+        <label class="drop"><input type="file" id="f-photos" accept="image/*" multiple><span>📷 Ajouter des photos de vos vitres</span></label>
+        <div class="thumbs" id="thumbs"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Vos coordonnées</legend>
+        <div class="row2">
+          <label>Nom et prénom<input id="f-nom" autocomplete="name" required></label>
+          <label>Vous êtes<select id="f-type"><option>Particulier</option><option>Commerce</option><option>Location / agence</option></select></label>
+        </div>
+        <div class="row2">
+          <label>Email<input id="f-email" type="email" autocomplete="email" required placeholder="Pour recevoir le devis"></label>
+          <label>Téléphone<input id="f-tel" type="tel" autocomplete="tel" placeholder="Facultatif"></label>
+        </div>
+        <div class="row2">
+          <label>Commune<select id="f-commune"><option>Sallanches</option><option>Domancy</option><option>Passy</option><option>Cordon</option><option>Combloux</option><option>Le Fayet</option><option>Saint-Gervais-les-Bains</option><option>Magland</option><option>Megève</option><option>Cluses</option><option>Les Houches</option><option>Chamonix-Mont-Blanc</option><option value="Autre">Autre commune</option></select></label>
+          <label>Adresse<input id="f-adresse" autocomplete="street-address" placeholder="Facultatif"></label>
+        </div>
+        <label id="f-autre-wrap" hidden>Votre commune<input id="f-autre" autocomplete="address-level2"></label>
+        <label>Précisions <span class="opt">facultatif</span><textarea id="f-msg" placeholder="Accès, étage, horaires préférés…"></textarea></label>
+      </fieldset>
+      <button class="btn" type="submit" id="f-btn">Recevoir mon devis</button>
       <p class="ok" id="f-ok" role="status"></p>
-      <p class="note">Indiquez au moins un téléphone ou un email pour qu'on puisse vous répondre.</p>
+      <p class="note">Vos informations servent uniquement à établir et suivre votre devis.</p>
     </form>
   </div>
 </section>
@@ -332,7 +381,7 @@ textarea{min-height:120px;resize:vertical}
       <dt>Contact</dt><dd>dbartisandigital@gmail.com</dd>
       <dt>TVA</dt><dd>TVA non applicable, art. 293 B du CGI</dd>
       <dt>Hébergeur</dt><dd>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis</dd>
-      <dt>Données</dt><dd>Ce site ne dépose pas de cookies. Les informations du formulaire de devis (nom, coordonnées, description) sont transmises via Netlify et servent uniquement à répondre à votre demande. Pour les faire supprimer : dbartisandigital@gmail.com.</dd>
+      <dt>Données</dt><dd>Ce site ne dépose pas de cookies. Les informations du formulaire de devis (nom, coordonnées, vitres, photos) sont hébergées chez Netlify et Google Firebase et servent uniquement à établir et suivre votre devis. Elles sont conservées le temps de la relation commerciale. Pour les faire supprimer : dbartisandigital@gmail.com.</dd>
     </dl>
   </details>
 </footer>
@@ -340,25 +389,77 @@ textarea{min-height:120px;resize:vertical}
 <script>
 {
   document.getElementById('y').textContent = new Date().getFullYear();
-  const f = document.getElementById('f');
-  const ok = document.getElementById('f-ok'), btn = document.getElementById('f-btn');
-  const say = (txt, bad) => { ok.textContent = txt; ok.style.display = 'block'; ok.style.background = bad ? 'color-mix(in srgb,#e8251a 14%,transparent)' : ''; };
+  const VITRES = [
+    ['fenetre', 'Fenêtre simple (1 vantail)'], ['double', 'Double fenêtre (2 vantaux)'], ['petiteFen', 'Petite fenêtre (WC, cave, lucarne)'],
+    ['grandeFen', 'Grande fenêtre (plus de 1,5 m²)'], ['porteFen', 'Porte-fenêtre'], ['baie', 'Baie vitrée (par vantail)'], ['porte', "Porte vitrée (entrée, boutique)"],
+    ['vitrine', 'Vitrine (panneau de 2 à 4 m²)'], ['grandeVit', 'Grande vitrine (plus de 4 m²)'], ['miroir', 'Miroir'], ['douche', 'Paroi de douche']
+  ];
+  const $ = id => document.getElementById(id);
+  let lignes = [{ type: 'fenetre', qty: 1, deuxFaces: true, haut: false }];
+  let photos = [];
+  const render = () => {
+    $('vl').innerHTML = lignes.map((l, i) => `<div class="vrow">
+      <select aria-label="Type de vitre" data-i="${i}" data-k="type">${VITRES.map(([id, lb]) => `<option value="${id}"${l.type === id ? ' selected' : ''}>${lb}</option>`).join('')}</select>
+      <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Moins">−</button><input type="number" inputmode="numeric" min="1" aria-label="Nombre" value="${l.qty}" data-i="${i}" data-k="qty"><button type="button" data-i="${i}" data-d="1" aria-label="Plus">+</button></div>
+      <button type="button" class="del" data-del="${i}" aria-label="Retirer"${lignes.length < 2 ? ' hidden' : ''}>✕</button>
+      <div class="chips"><label><input type="checkbox" data-i="${i}" data-k="deuxFaces"${l.deuxFaces ? ' checked' : ''}> Intérieur + extérieur</label><label><input type="checkbox" data-i="${i}" data-k="haut"${l.haut ? ' checked' : ''}> En hauteur (étage, escabeau)</label></div>
+    </div>`).join('');
+  };
+  render();
+  $('vl').addEventListener('click', e => {
+    const t = e.target;
+    if (t.dataset.d) { const l = lignes[t.dataset.i]; l.qty = Math.max(1, (parseInt(l.qty) || 1) + parseInt(t.dataset.d)); render(); }
+    if (t.dataset.del) { lignes.splice(t.dataset.del, 1); render(); }
+  });
+  $('vl').addEventListener('change', e => {
+    const t = e.target, k = t.dataset.k; if (!k) return;
+    lignes[t.dataset.i][k] = t.type === 'checkbox' ? t.checked : k === 'qty' ? Math.max(1, parseInt(t.value) || 1) : t.value;
+  });
+  $('vl-add').onclick = () => { lignes.push({ type: 'fenetre', qty: 1, deuxFaces: true, haut: false }); render(); };
+  $('f-commune').onchange = e => { $('f-autre-wrap').hidden = e.target.value !== 'Autre'; };
+
+  // Photos réduites dans le navigateur (1600 px max) pour un envoi rapide
+  const reduire = file => new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); };
+    img.src = url;
+  });
+  const renderThumbs = () => { $('thumbs').innerHTML = photos.map((p, i) => `<div><img src="${p}" alt="Photo ${i + 1}"><button type="button" data-p="${i}" aria-label="Retirer la photo">✕</button></div>`).join(''); };
+  $('thumbs').onclick = e => { if (e.target.dataset.p) { photos.splice(e.target.dataset.p, 1); renderThumbs(); } };
+  $('f-photos').onchange = async e => {
+    for (const file of [...e.target.files].slice(0, 6 - photos.length)) { try { photos.push(await reduire(file)); } catch {} }
+    e.target.value = ''; renderThumbs();
+  };
+
+  const f = $('f'), ok = $('f-ok'), btn = $('f-btn');
+  const say = (txt, bad) => { ok.innerHTML = txt; ok.style.display = 'block'; ok.style.background = bad ? 'color-mix(in srgb,#e8251a 14%,transparent)' : ''; ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    if (!v('f-nom')) { document.getElementById('f-nom').focus(); return say('Indiquez votre nom.', true); }
-    if (!v('f-msg')) { document.getElementById('f-msg').focus(); return say('Décrivez vos vitres en quelques mots.', true); }
-    if (!v('f-tel') && !v('f-email')) { document.getElementById('f-tel').focus(); return say('Indiquez un téléphone ou un email pour la réponse.', true); }
-    btn.disabled = true; btn.textContent = 'Envoi…';
+    const v = id => $(id).value.trim();
+    if (!v('f-nom')) { $('f-nom').focus(); return say('Indiquez votre nom.', true); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email'))) { $('f-email').focus(); return say('Indiquez un email valide : votre devis y sera envoyé.', true); }
+    btn.disabled = true; btn.textContent = 'Calcul du devis…';
     try {
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
-      if (!r.ok) throw new Error(r.status);
-      f.reset();
-      say('Merci ! Votre demande est bien envoyée. Vous recevez une réponse avec votre devis rapidement.');
+      const r = await fetch('/api/devis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        site: v('f-site'), nom: v('f-nom'), email: v('f-email'), tel: v('f-tel'), type: v('f-type'), commune: v('f-commune'), autreCommune: v('f-autre'),
+        adresse: v('f-adresse'), message: v('f-msg'), frequence: v('f-freq'), cadre: $('f-cadre').checked, encombre: $('f-encombre').checked, lignes, photos
+      }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Erreur ' + r.status);
+      f.reset(); lignes = [{ type: 'fenetre', qty: 1, deuxFaces: true, haut: false }]; photos = []; render(); renderThumbs(); $('f-autre-wrap').hidden = true;
+      say(j.mailOk === false
+        ? 'Merci ! Votre demande est bien reçue. Votre devis vous sera envoyé par mail très vite.'
+        : `<strong>C'est envoyé !</strong> Votre devis de <strong>${j.total.toLocaleString('fr-FR')} €</strong> vient de partir par mail. Vous ne le voyez pas ? Regardez dans les spams.`);
     } catch (err) {
-      say("L'envoi n'a pas fonctionné. Écrivez-nous directement à dbartisandigital@gmail.com.", true);
+      say(err.message && !/^Erreur|fetch/i.test(err.message) ? err.message : "L'envoi n'a pas fonctionné. Écrivez-nous à dbartisandigital@gmail.com.", true);
     }
-    btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+    btn.disabled = false; btn.textContent = 'Recevoir mon devis';
   });
 }
 </script>

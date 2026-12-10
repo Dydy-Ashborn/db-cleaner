@@ -73,7 +73,7 @@ export default async (req, context) => {
   let mailOk = true;
   try {
     const m = mailDevis(d);
-    await envoyer({ to: email, bcc: process.env.OWNER_EMAIL || process.env.GMAIL_USER, replyTo: ent.email, subject: `Votre devis DB Cleaner : ${calc.ttc.toLocaleString('fr-FR')} € par passage`, html: m.html, text: m.text });
+    await envoyer({ to: email, bcc: process.env.OWNER_EMAIL || process.env.GMAIL_USER, replyTo: ent.email, subject: `Votre devis DB Cleaner ${d.num}`, html: m.html, text: m.text });
   } catch (e) {
     mailOk = false; console.error('Mail', e.message);
     await fsSet('dbc_demandes/' + id, { status: 'erreur_mail', erreur: String(e.message).slice(0, 300) }).catch(() => {});

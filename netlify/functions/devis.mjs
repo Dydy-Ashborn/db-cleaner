@@ -78,7 +78,7 @@ export default async (req, context) => {
     mailOk = false; console.error('Mail', e.message);
     await fsSet('dbc_demandes/' + id, { status: 'erreur_mail', erreur: String(e.message).slice(0, 300) }).catch(() => {});
   }
-  return json({ ok: true, mailOk, total: calc.ttc, num: d.num });
+  return json({ ok: true, mailOk });
 };
 
 export const config = { path: '/api/devis' };

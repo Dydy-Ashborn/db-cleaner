@@ -455,7 +455,7 @@ legend{font-weight:800;font-size:18px;padding:0;margin-bottom:4px}
       f.reset(); lignes = [{ type: 'fenetre', qty: 1, deuxFaces: true, haut: false }]; photos = []; render(); renderThumbs(); $('f-autre-wrap').hidden = true;
       say(j.mailOk === false
         ? 'Merci ! Votre demande est bien reçue. Votre devis vous sera envoyé par mail très vite.'
-        : `<strong>C'est envoyé !</strong> Votre devis de <strong>${j.total.toLocaleString('fr-FR')} €</strong> vient de partir par mail. Vous ne le voyez pas ? Regardez dans les spams.`);
+        : "<strong>C'est envoyé !</strong> Votre devis vient de partir par mail. Vous ne le voyez pas d'ici quelques minutes ? Regardez dans les spams.");
     } catch (err) {
       say(err.message && !/^Erreur|fetch/i.test(err.message) ? err.message : "L'envoi n'a pas fonctionné. Écrivez-nous à dbartisandigital@gmail.com.", true);
     }

@@ -73,7 +73,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
     app.innerHTML = `${fini ? accepte(d) : ''}
     <article class="card">
       <p class="kicker">Devis ${esc(d.num)} · ${fr(d.createdAt)}</p>
-      <h1>Nettoyage de vos vitres</h1>
+      <h1>${d.formule ? 'Formule ' + esc(d.formule) : 'Nettoyage de vos vitres'}</h1>
       <p class="info">${esc(cl.nom)}${cl.commune ? ' · ' + esc(cl.commune) : ''}${d.freqLabel && d.frequence !== 'ponctuel' ? ' · ' + esc(d.freqLabel) : ''}${d.cadre ? ' · encadrements compris' : ''}</p>
       <table><thead><tr><th>Désignation</th><th>Qté</th></tr></thead><tbody>${lignes}</tbody></table>
       ${c.tva ? `<div class="sub" style="margin-top:10px"><span>Total HT</span><span>${eur(c.ht)}</span></div><div class="sub"><span>TVA ${c.tva} %</span><span>${eur(c.montantTVA)}</span></div>` : ''}

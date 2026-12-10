@@ -165,15 +165,20 @@ export async function envoyer({ to, subject, html, text, replyTo, bcc }) {
 const NAVY = '#0d2040', ACC = '#1a9fd4', SOFT = '#eef3f7', MUT = '#4f6178', LINE = '#d9e3ec';
 export function cadreMail(contenu, ent) {
   const site = siteUrl();
-  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>DB Cleaner</title></head>
-<body style="margin:0;padding:0;background:${SOFT};font-family:Archivo,Helvetica,Arial,sans-serif;color:${NAVY}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${SOFT}"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:18px;overflow:hidden">
-<tr><td style="background:${NAVY};padding:22px 28px"><img src="${site}/logo.jpg" width="150" alt="DB Cleaner, nettoyage de vitres" style="display:block;border-radius:8px;height:auto;border:0"></td></tr>
-<tr><td style="padding:28px">${contenu}</td></tr>
-<tr><td style="background:${NAVY};color:#b9cbe0;padding:18px 28px;font-size:12px;line-height:1.6">
-${esc(ent.nomCommercial)} · ${esc(ent.nomEI)} (EI) · Siret ${esc(ent.siret)}<br>${esc(ent.adresse)}${ent.tel ? ' · ' + esc(ent.tel) : ''} · <a href="mailto:${esc(ent.email)}" style="color:#ffffff">${esc(ent.email)}</a><br>
-<a href="${site}" style="color:#ffffff">${site.replace(/^https?:\/\//, '')}</a></td></tr>
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>DB Cleaner</title>
+<style>@media (max-width:480px){.px{padding-left:22px!important;padding-right:22px!important}.h1{font-size:25px!important}.prix{font-size:40px!important}}</style></head>
+<body style="margin:0;padding:0;background:${SOFT};font-family:Archivo,Helvetica,Arial,sans-serif;color:${NAVY};-webkit-text-size-adjust:100%">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${SOFT}"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:22px;overflow:hidden">
+<tr><td align="center" style="background:${NAVY};padding:26px 20px 22px">
+<img src="${site}/logo.jpg" width="190" alt="DB Cleaner, nettoyage de vitres" style="display:block;width:190px;max-width:70%;height:auto;border:0;border-radius:10px">
+</td></tr>
+<tr><td style="height:4px;line-height:4px;font-size:0;background:${ACC}">&nbsp;</td></tr>
+<tr><td class="px" style="padding:32px 34px 30px">${contenu}</td></tr>
+<tr><td align="center" class="px" style="background:#ffffff;border-top:1px solid ${LINE};color:${MUT};padding:20px 34px 26px;font-size:12px;line-height:1.7">
+<strong style="color:${NAVY}">${esc(ent.nomCommercial)}</strong> · Nettoyage de vitres<br>
+${esc(ent.nomEI)} (EI) · Siret ${esc(ent.siret)} · ${esc(ent.adresse)}<br>
+<a href="${site}" style="color:${ACC};text-decoration:none">${site.replace(/^https?:\/\//, '')}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -199,24 +204,52 @@ ${rows}${tot}
 </table>`;
 }
 
+// « Liquide · Virement · Carte bancaire » → « Liquide, virement ou carte bancaire. »
+const paiements = p => { const l = String(p || '').split(/\s*·\s*/).filter(Boolean).map((x, i) => i ? x.toLowerCase() : x); return (l.length > 1 ? l.slice(0, -1).join(', ') + ' ou ' + l[l.length - 1] : l[0] || '') + '.'; };
+
+// Salutation : « Bonjour Claire », mais « Bonjour Monsieur Martin » si le nom commence par une civilité
+export function salut(nom) {
+  const m = String(nom || '').trim().split(/\s+/);
+  if (!m[0]) return 'Bonjour';
+  if (/^(m\.?|mr|monsieur|mme|madame|mlle|mademoiselle)$/i.test(m[0])) return 'Bonjour ' + esc(m.join(' '));
+  return 'Bonjour ' + esc(m[0]);
+}
+
 // Mail léger : le détail est sur la page du devis
 export function mailDevis(d) {
   const lien = `${siteUrl()}/devis/?t=${d.id}`;
-  const prenom = esc((d.nom || '').split(' ')[0]);
   const c = d.calc;
   const nb = c.nb + ' vitre' + (c.nb > 1 ? 's' : '');
-  const freq = d.frequence && d.frequence !== 'ponctuel' ? FREQ_LABELS[d.frequence].toLowerCase() : 'passage unique';
+  const freq = d.frequence && d.frequence !== 'ponctuel' ? FREQ_LABELS[d.frequence] : 'Passage unique';
+  const pill = t => `<span style="display:inline-block;margin:3px 3px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#dce7f3;font-size:13px;white-space:nowrap">${esc(t)}</span>`;
+  const etape = (n, titre, txt) => `<tr><td width="40" valign="top" style="padding:0 0 14px"><div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:${SOFT};color:${ACC};font-weight:800;font-size:14px;text-align:center">${n}</div></td>
+<td valign="top" style="padding:3px 0 14px;font-size:15px;line-height:1.45"><strong>${titre}</strong><br><span style="color:${MUT};font-size:14px">${txt}</span></td></tr>`;
+  const tel = d.ent.tel ? `<a href="tel:${esc(d.ent.tel.replace(/\s/g, ''))}" style="color:${ACC};font-weight:700;text-decoration:none">${esc(d.ent.tel)}</a>` : '';
   const contenu = `
-<p style="margin:0 0 6px;font-size:13px;color:${MUT};letter-spacing:.06em;text-transform:uppercase">Devis ${esc(d.num)}</p>
-<h1 style="margin:0 0 14px;font-size:26px;line-height:1.15;color:${NAVY}">Bonjour ${prenom}, votre devis est prêt</h1>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:${MUT}">Merci pour votre demande. Voici notre proposition pour le nettoyage de vos vitres.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:14px"><tr>
-<td style="padding:18px 20px;color:#b9cbe0;font-size:14px;line-height:1.5">${FORMULES[d.formule] ? '<strong style="color:#ffffff">Formule ' + FORMULES[d.formule] + '</strong><br>' : ''}${esc(nb)}${d.commune ? ' · ' + esc(d.commune) : ''}<br>${esc(freq)}</td>
-<td align="right" style="padding:18px 20px;color:#ffffff;font-size:28px;font-weight:800;white-space:nowrap">${eur(c.ttc)}</td></tr></table>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td style="background:${ACC};border-radius:999px">
-<a href="${lien}" style="display:inline-block;padding:16px 34px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none">Voir le détail et accepter</a></td></tr></table>
-<p style="margin:0;text-align:center;font-size:13px;color:${MUT}">Un clic pour accepter, puis on convient ensemble d'une date.</p>
-<p style="margin:26px 0 0;font-size:15px;line-height:1.6">Une question ? Répondez simplement à ce mail${d.ent.tel ? ' ou appelez le ' + esc(d.ent.tel) : ''}.<br>À bientôt,<br><strong>${esc(d.ent.nomEI.split(' ')[0] || 'Dylan')} · DB Cleaner</strong></p>`;
+<p style="margin:0 0 10px;font-size:12px;font-weight:700;color:${ACC};letter-spacing:.12em;text-transform:uppercase">Votre devis · ${esc(d.num)}</p>
+<h1 class="h1" style="margin:0 0 12px;font-size:28px;line-height:1.15;color:${NAVY}">${salut(d.nom)}, votre devis est prêt</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:${MUT}">Merci pour votre demande. Voici notre proposition pour le nettoyage de vos vitres.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:18px"><tr><td align="center" style="padding:26px 18px 22px">
+${FORMULES[d.formule] ? `<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${ACC}">Formule ${FORMULES[d.formule]}</p>` : ''}
+<p class="prix" style="margin:0;font-size:46px;line-height:1.1;font-weight:800;color:#ffffff;white-space:nowrap">${eur(c.ttc)}</p>
+<p style="margin:4px 0 14px;font-size:13px;color:#9fb2c8">${c.tva ? 'TTC' : 'Total'}${d.frequence && d.frequence !== 'ponctuel' ? ' par passage' : ''}</p>
+${pill(nb)}${d.commune ? pill(d.commune) : ''}${pill(freq)}
+</td></tr></table>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 8px"><tr><td align="center" style="background:${ACC};border-radius:999px">
+<a href="${lien}" style="display:block;padding:17px 20px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none;text-align:center">Voir le détail et accepter&nbsp;→</a></td></tr></table>
+<p style="margin:0 0 28px;text-align:center;font-size:13px;color:${MUT}">Valable jusqu'au ${frDate(d.validite)}</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${LINE};padding-top:22px">
+<tr><td colspan="2" style="padding:22px 0 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${MUT}">La suite</td></tr>
+${etape(1, 'Vous acceptez en ligne', 'Un clic sur le bouton, c\'est signé.')}
+${etape(2, 'On fixe une date ensemble', 'Je vous contacte pour l\'intervention.')}
+${etape(3, 'Vous payez après le passage', esc(paiements(d.ent.paiements)))}
+</table>
+
+<p style="margin:12px 0 0;font-size:15px;line-height:1.6">Une question ? Répondez à ce mail${tel ? ' ou appelez le ' + tel : ''}.</p>
+<p style="margin:16px 0 0;font-size:15px;line-height:1.5">À bientôt,<br><strong>${esc(d.ent.nomEI.split(' ')[0] || 'Dylan')}</strong> <span style="color:${MUT}">· DB Cleaner</span></p>`;
   const text = `Bonjour,\n\nVotre devis ${d.num} est prêt.\nPour le voir et l'accepter : ${lien}\n\nDB Cleaner`;
   return { html: cadreMail(contenu, d.ent), text, lien };
 }

@@ -198,26 +198,25 @@ ${rows}${tot}
 </table>`;
 }
 
+// Mail léger : le détail est sur la page du devis
 export function mailDevis(d) {
   const lien = `${siteUrl()}/devis/?t=${d.id}`;
   const prenom = esc((d.nom || '').split(' ')[0]);
-  const btn = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td style="background:${ACC};border-radius:999px">
-<a href="${lien}" style="display:inline-block;padding:16px 34px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none">Voir et accepter le devis</a></td></tr></table>`;
+  const c = d.calc;
+  const nb = c.nb + ' vitre' + (c.nb > 1 ? 's' : '');
+  const freq = d.frequence && d.frequence !== 'ponctuel' ? FREQ_LABELS[d.frequence].toLowerCase() : 'passage unique';
   const contenu = `
-<p style="margin:0 0 6px;font-size:13px;color:${MUT};letter-spacing:.06em;text-transform:uppercase">Devis ${esc(d.num)} · ${frDate(d.createdAt)}</p>
-<h1 style="margin:0 0 14px;font-size:26px;line-height:1.15;color:${NAVY}">Bonjour ${prenom}, voici votre devis</h1>
-<p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:${MUT}">Merci pour votre demande. Voici le prix pour le nettoyage de vos vitres${d.commune ? ' à ' + esc(d.commune) : ''}${d.frequence && d.frequence !== 'ponctuel' ? ', ' + esc(FREQ_LABELS[d.frequence].toLowerCase()) : ''}.</p>
-${tableauDevis(d)}
-${btn}
+<p style="margin:0 0 6px;font-size:13px;color:${MUT};letter-spacing:.06em;text-transform:uppercase">Devis ${esc(d.num)}</p>
+<h1 style="margin:0 0 14px;font-size:26px;line-height:1.15;color:${NAVY}">Bonjour ${prenom}, votre devis est prêt</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:${MUT}">Merci pour votre demande. Voici notre proposition pour le nettoyage de vos vitres.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:14px"><tr>
+<td style="padding:18px 20px;color:#b9cbe0;font-size:14px;line-height:1.5">${esc(nb)}${d.commune ? ' · ' + esc(d.commune) : ''}<br>${esc(freq)}</td>
+<td align="right" style="padding:18px 20px;color:#ffffff;font-size:28px;font-weight:800;white-space:nowrap">${eur(c.ttc)}</td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td style="background:${ACC};border-radius:999px">
+<a href="${lien}" style="display:inline-block;padding:16px 34px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none">Voir le détail et accepter</a></td></tr></table>
 <p style="margin:0;text-align:center;font-size:13px;color:${MUT}">Un clic pour accepter, puis on convient ensemble d'une date.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:26px;background:${SOFT};border-radius:14px"><tr><td style="padding:16px 18px;font-size:13px;line-height:1.6;color:${MUT}">
-<strong style="color:${NAVY}">Bon à savoir</strong><br>
-${d.horsZone ? 'Votre commune est hors de notre zone habituelle : les frais de déplacement vous seront confirmés avant l\'intervention.<br>' : ''}Prix établi d'après votre description. Si le nombre ou l'état des vitres est différent sur place, on ajuste le prix avec vous avant de commencer.<br>
-Paiement après l'intervention : ${esc(d.ent.paiements.replace(/ · /g, ', ').toLowerCase())}.<br>
-Devis valable jusqu'au ${frDate(d.validite)}. ${d.calc.tva ? '' : esc(d.ent.mentionTVA) + '.'}
-</td></tr></table>
-<p style="margin:22px 0 0;font-size:15px;line-height:1.6">Une question ? Répondez simplement à ce mail${d.ent.tel ? ' ou appelez le ' + esc(d.ent.tel) : ''}.<br>À bientôt,<br><strong>${esc(d.ent.nomEI.split(' ')[0] || 'Dylan')} · DB Cleaner</strong></p>`;
-  const text = `Bonjour,\n\nVoici votre devis ${d.num} : ${eur(d.calc.ttc)} par passage.\nPour le voir et l'accepter : ${lien}\n\nDB Cleaner`;
+<p style="margin:26px 0 0;font-size:15px;line-height:1.6">Une question ? Répondez simplement à ce mail${d.ent.tel ? ' ou appelez le ' + esc(d.ent.tel) : ''}.<br>À bientôt,<br><strong>${esc(d.ent.nomEI.split(' ')[0] || 'Dylan')} · DB Cleaner</strong></p>`;
+  const text = `Bonjour,\n\nVotre devis ${d.num} est prêt.\nPour le voir et l'accepter : ${lien}\n\nDB Cleaner`;
   return { html: cadreMail(contenu, d.ent), text, lien };
 }
 

@@ -36,6 +36,7 @@ export default async (req, context) => {
   const commune = txt(b.commune, 60);
   const km = commune in COMMUNES ? COMMUNES[commune] : null;
   const frequence = b.frequence in FREQ_LABELS ? b.frequence : 'ponctuel';
+  const formule = ['exterieur', 'essentielle', 'integrale'].includes(b.formule) ? b.formule : '';
   const demande = { lignes, cadre: !!b.cadre, encombre: !!b.encombre, frequence, km };
 
   const { tarif, ent, tva } = await getReglages();
@@ -48,7 +49,7 @@ export default async (req, context) => {
     id, num: numero(), createdAt: now.toISOString(), validite: new Date(now.getTime() + 30 * 864e5).toISOString(),
     status: 'envoye', source: 'site',
     nom, email, tel, type: txt(b.type, 30) || 'Particulier', adresse: txt(b.adresse, 160), commune: commune === 'Autre' ? txt(b.autreCommune, 60) : commune,
-    horsZone: km === null, frequence, cadre: demande.cadre, encombre: demande.encombre, message: txt(b.message, 1500),
+    horsZone: km === null, frequence, formule, cadre: demande.cadre, encombre: demande.encombre, message: txt(b.message, 1500),
     lignes, calc, ip,
     ent: { nomCommercial: ent.nomCommercial, nomEI: ent.nomEI, siret: ent.siret, adresse: ent.adresse, tel: ent.tel, email: ent.email, mentionTVA: ent.mentionTVA, paiements: ent.paiements, numTVA: ent.numTVA || '' },
     photos: []

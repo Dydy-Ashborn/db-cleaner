@@ -32,6 +32,7 @@ export const COMMUNES = {
   'Sallanches': 3, 'Domancy': 4, 'Passy': 6, 'Cordon': 6, 'Combloux': 8, 'Le Fayet': 8,
   'Saint-Gervais-les-Bains': 10, 'Magland': 9, 'Megève': 13, 'Cluses': 16, 'Les Houches': 22, 'Chamonix-Mont-Blanc': 30
 };
+export const FORMULES = { exterieur: 'Extérieur', essentielle: 'Essentielle', integrale: 'Intégrale' };
 export const FREQ_LABELS = { ponctuel: 'Une fois', hebdo: 'Toutes les semaines', '2sem': 'Toutes les 2 semaines', mensuel: 'Tous les mois', trimestriel: 'Tous les 3 mois' };
 
 // ---------- Firestore (API REST) ----------
@@ -141,7 +142,7 @@ export function publique(d) {
   return {
     num: d.num, createdAt: d.createdAt, validite: d.validite, status: d.status, acceptedAt: d.acceptedAt || null, acceptNom: d.acceptNom || null,
     client: { nom: d.nom, type: d.type, adresse: d.adresse, commune: d.commune, email: d.email, tel: d.tel },
-    frequence: d.frequence, freqLabel: FREQ_LABELS[d.frequence] || '', cadre: d.cadre, encombre: d.encombre,
+    frequence: d.frequence, freqLabel: FREQ_LABELS[d.frequence] || '', formule: FORMULES[d.formule] || '', cadre: d.cadre, encombre: d.encombre,
     calc: d.calc, ent: d.ent, nbPhotos: (d.photos || []).length
   };
 }
@@ -210,7 +211,7 @@ export function mailDevis(d) {
 <h1 style="margin:0 0 14px;font-size:26px;line-height:1.15;color:${NAVY}">Bonjour ${prenom}, votre devis est prêt</h1>
 <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:${MUT}">Merci pour votre demande. Voici notre proposition pour le nettoyage de vos vitres.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${NAVY};border-radius:14px"><tr>
-<td style="padding:18px 20px;color:#b9cbe0;font-size:14px;line-height:1.5">${esc(nb)}${d.commune ? ' · ' + esc(d.commune) : ''}<br>${esc(freq)}</td>
+<td style="padding:18px 20px;color:#b9cbe0;font-size:14px;line-height:1.5">${FORMULES[d.formule] ? '<strong style="color:#ffffff">Formule ' + FORMULES[d.formule] + '</strong><br>' : ''}${esc(nb)}${d.commune ? ' · ' + esc(d.commune) : ''}<br>${esc(freq)}</td>
 <td align="right" style="padding:18px 20px;color:#ffffff;font-size:28px;font-weight:800;white-space:nowrap">${eur(c.ttc)}</td></tr></table>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:26px auto 8px"><tr><td style="background:${ACC};border-radius:999px">
 <a href="${lien}" style="display:inline-block;padding:16px 34px;color:#ffffff;font-size:17px;font-weight:700;text-decoration:none">Voir le détail et accepter</a></td></tr></table>
